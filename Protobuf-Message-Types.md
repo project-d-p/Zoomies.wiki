@@ -29,4 +29,11 @@ message PlayerPosition {
     State state = 4;
     string timestamp = 5;
 }
+
+message Message {
+    oneof message_type {
+	Movement movement = 1;
+	PlayerPosition player_position = 2;
+    }
+}
 ```

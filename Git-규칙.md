@@ -5,11 +5,11 @@
 하는 경우 강제 merge 후 브랜치를 **삭제하지 않는다**. review 시간에 이 내용에 대해 반드시 review 후 해당 pull request 를 삭제한다.
 # commit의 타입
 - FEAT: 기능을 추가 또는 수정
-- ENV: 개발 환경을 추가 또는 수정
+- ENV: 개발 환경을 추가 또는 수정 및 빌드시 필요한 환경 변수를 담고 있는 .config 파일 포함
 - FIX: 버그를 해결
 - DOCS: 문서를 수정 ([[[README.md](http://readme.md/)](http://readme.md/)](http://readme.md/) 변경r)
 - REFACT: 코드를 리팩토링, 기능은 같고 코드가 변경
 - TEST: 테스트 코드를 추가 또는 수정
 - MERGE: 풀 리퀘스트 머지할 경우
 - CHORE: 단순오타
-- WIP: working in process 아직 작업중인 내용
+- ADD: makefile 및 cmakefile.txt와 같은 빌드에 필요한 파일

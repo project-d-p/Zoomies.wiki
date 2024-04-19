@@ -13,7 +13,7 @@ enum State {
 }
 
 // client->server
-message Move {
+message Movement {
     string player_id = 1; // 플레이어의 id
     Vec3 orientation = 2; // 플레이어의 바라보는 방향
     Vec3 progess_vector = 3; // 플레이어의 진행 방향

@@ -37,6 +37,15 @@ message Message {
     }
 }
 
+syntax = "proto3";
+
+package matching;
+
+service MatchingService {
+  // TeamPlayers 정보를 전송하고 ServerResponse를 받는 메서드
+  rpc SendTeamPlayers(TeamPlayers) returns (ServerResponse);
+}
+
 // 팀 정보를 담는 메시지
 message TeamPlayers {
   repeated string playerIds = 1;  // 팀에 속한 플레이어의 ID 리스트
@@ -49,5 +58,6 @@ message ServerResponse {
   string TcpIp = 3;            // TCP_IP 
   string TcpPort = 4;          // TCP_PORT
 }
+
 
 ```

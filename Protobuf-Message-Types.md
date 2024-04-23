@@ -50,7 +50,7 @@ message Empty {
 }
 
 message room_response {
-  $tring channel_id = 1;
+  string channel_id = 1;
   string udp_ip = 2;
   string udp_port = 3; 
   string tcp_ip = 4;

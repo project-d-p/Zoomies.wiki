@@ -42,14 +42,14 @@ syntax = "proto3";
 package matching;
 
 service MatchingService {
-  rpc create_channel(Empty) returns (room_response);
-  rpc attach_player(request_launch) returns (response_launch)
+  rpc CreateChannel(Empty) returns (ChannelResponse);
+  rpc AttachPlayer(RequestLaunch) returns (ResponseLaunch)
 }
 
 message Empty {
 }
 
-message room_response {
+message ChannelResponse {
   string channel_id = 1;
   string udp_ip = 2;
   string udp_port = 3; 
@@ -57,12 +57,12 @@ message room_response {
   string tcp_port = 5; 
 }
 
-message request_launch {
+message RequestLaunch {
   repeated string player_token = 1;
   string channel_id = 2;
 }
 
-message response_launch {
+message ResponseLaunch {
   int32 status = 1;
 }
 

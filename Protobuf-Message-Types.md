@@ -43,7 +43,7 @@ package matching;
 
 service MatchingService {
   rpc CreateChannel(Empty) returns (ChannelResponse);
-  rpc AttachPlayer(RequestLaunch) returns (ResponseLaunch)
+  rpc AttachPlayer(RequestLaunch) returns (ResponseLaunch);
 }
 
 message Empty {

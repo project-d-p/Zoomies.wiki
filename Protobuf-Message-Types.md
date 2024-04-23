@@ -42,21 +42,28 @@ syntax = "proto3";
 package matching;
 
 service MatchingService {
-  // TeamPlayers 정보를 전송하고 ServerResponse를 받는 메서드
-  rpc SendTeamPlayers(TeamPlayers) returns (ServerResponse);
+  rpc create_channel(Empty) returns (room_response);
+  rpc attach_player(request_launch) returns (response_launch)
 }
 
-// 팀 정보를 담는 메시지
-message TeamPlayers {
-  repeated string playerIds = 1;  // 팀에 속한 플레이어의 ID 리스트
+message Empty {
 }
 
-// 서버 응답 메시지
-message ServerResponse {
-  string UdpIp = 1;            // UDP_IP 
-  string UdpPort = 2;          // UDP_PORT
-  string TcpIp = 3;            // TCP_IP 
-  string TcpPort = 4;          // TCP_PORT
+message room_response {
+  $tring channel_id = 1;
+  string udp_ip = 2;
+  string udp_port = 3; 
+  string tcp_ip = 4;
+  string tcp_port = 5; 
+}
+
+message request_launch {
+  repeated string player_token = 1;
+  string channel_id = 2;
+}
+
+message response_launch {
+  int32 status = 1;
 }
 
 
